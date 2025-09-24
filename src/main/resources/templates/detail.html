@@ -16,6 +16,25 @@
             <strong>Prezzo:</strong> <span
                 th:text="${#numbers.formatDecimal(pizza.price, 1, 'POINT', 2, 'COMMA')} + ' €'"></span>
         </p>
+        <h3 class="mt-4">Offerte speciali</h3>
+        <div th:if="${#lists.isEmpty(pizza.offerte)}" class="alert alert-warning">
+            Nessuna offerta speciale per questa pizza.
+        </div>
+        <ul class="list-group" th:if="${!#lists.isEmpty(pizza.offerte)}">
+            <li class="list-group-item" th:each="offerta : ${pizza.offerte}">
+                <strong th:text="${offerta.offerName}"></strong>
+                <br>
+                Dal <span th:text="${offerta.startDate}"></span>
+                Al <span th:text="${offerta.endDate}"></span>
+                <a th:href="@{'/offerte/edit' + ${offerta.id} + '/edit'}" class="btn btn-sm btn-outline-primary ms-2">
+                    Modifica
+                </a>
+            </li>
+        </ul>
+        <a th:href="@{'/offerte/create/' + ${pizza.id}}" class="btn btn-success mt-3">
+            Crea nuova offerta speciale
+        </a>
+        <hr>
         <a href="/" class="btn btn-secondary">Torna all'elenco</a>
     </div>
 

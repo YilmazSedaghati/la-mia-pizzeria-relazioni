@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class PizzaController {
 
-    private PizzaRepository pizzaRep;
+    private final PizzaRepository pizzaRep;
 
     public PizzaController(PizzaRepository pizzaRep) {
         this.pizzaRep = pizzaRep;
@@ -31,7 +31,7 @@ public class PizzaController {
             model.addAttribute("pizza", pizzaRep.findAll());
         }
         model.addAttribute("search", search);
-        return "/index";
+        return "index";
     }
 
     @GetMapping("/pizza/{id}")
@@ -39,7 +39,7 @@ public class PizzaController {
         Pizza pizza = pizzaRep.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Pizza non trovata con " + id));
         model.addAttribute("pizza", pizza);
-        return "/detail";
+        return "detail";
     }
 
 }

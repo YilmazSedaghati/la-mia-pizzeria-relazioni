@@ -69,6 +69,16 @@ public class Pizza {
     @OneToMany(mappedBy = "pizzaOffer", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OffertaSpeciale> offerte = new ArrayList<>();
 
+    public Pizza(int id, String name, String description, String photo, BigDecimal price,
+            List<OffertaSpeciale> offerte) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.photo = photo;
+        this.price = price;
+        this.offerte = offerte;
+    }
+
     public List<OffertaSpeciale> getOfferte() {
         return offerte;
     }
@@ -83,12 +93,14 @@ public class Pizza {
 
     public void addOfferta(OffertaSpeciale offerta) {
         offerte.add(offerta);
-        offerta.setPizza(this);
+        offerta.setPizzaOffer(this);
     }
 
     public void removeOfferta(OffertaSpeciale offerta) {
         offerte.remove(offerta);
-        offerta.setPizza(null);
+        offerta.setPizzaOffer(null);
+    }
 
+    public Pizza() {
+    }
 }
-
