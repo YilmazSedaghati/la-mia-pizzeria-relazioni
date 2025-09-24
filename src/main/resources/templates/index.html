@@ -19,12 +19,12 @@
             <input type="text" name="search" placeholder="Cerca pizza..." class="form-control" th:value="${search}">
         </form>
 
-        <div th:if="${#lists.isEmpty(pizze)}" class="alert alert-warning">
+        <div th:if="${#lists.isEmpty(pizza)}" class="alert alert-warning">
             Nessuna pizza presente nel menù!
         </div>
 
-        <div class="row row-cols-1 row-cols-md-3 g-4" th:if="${!#lists.isEmpty(pizze)}">
-            <div class="col" th:each="pizza : ${pizze}">
+        <div class="row row-cols-1 row-cols-md-3 g-4" th:if="${!#lists.isEmpty(pizza)}">
+            <div class="col" th:each="pizza : ${pizza}">
                 <div class="card h-100 shadow-sm">
                     <img th:src="${pizza.photo}" class="card-img-top" alt="Foto pizza">
                     <div class="card-body">
@@ -32,7 +32,8 @@
                         <p class="card-text" th:text="${pizza.description}"></p>
                     </div>
                     <div class="card-footer">
-                        <strong th:text="${#numbers.formatDecimal(pizza.price, 1, 'POINT', 2, 'COMMA')} + ' €'"></strong>
+                        <strong
+                            th:text="${#numbers.formatDecimal(pizza.price, 1, 'POINT', 2, 'COMMA')} + ' €'"></strong>
                         <a th:href="@{'/pizza/' + ${pizza.id}}" class="btn btn-primary btn-sm">Dettagli</a>
                     </div>
                 </div>

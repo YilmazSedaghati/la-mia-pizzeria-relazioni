@@ -1,7 +1,5 @@
 package org.java.la_mia_pizzeria.controller;
 
-import static org.apache.logging.log4j.ThreadContext.isEmpty;
-
 import org.java.la_mia_pizzeria.model.Pizza;
 import org.java.la_mia_pizzeria.repository.PizzaRepository;
 import org.springframework.stereotype.Controller;
@@ -26,7 +24,7 @@ public class PizzaController {
         return "index";
     }*/
     @GetMapping("/")
-    public String index(Model model, @RequestParam(name = "search", required = false) String  search) {
+    public String index(Model model, @RequestParam(name = "search", required = false) String search) {
         if (search != null && !search.isEmpty()) {
             model.addAttribute("pizza", pizzaRep.findByNameContainingIgnoreCase(search));
         } else {
@@ -41,7 +39,7 @@ public class PizzaController {
         Pizza pizza = pizzaRep.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Pizza non trovata con " + id));
         model.addAttribute("pizza", pizza);
-        return "/detail"; //html da inserire
+        return "/detail";
     }
 
 }

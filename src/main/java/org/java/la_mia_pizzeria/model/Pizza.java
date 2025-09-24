@@ -1,17 +1,21 @@
 package org.java.la_mia_pizzeria.model;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class Pizza {
 
     @Id
-    @GeneratedValue( strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
     private String name;
@@ -34,7 +38,7 @@ public class Pizza {
         return name;
     }
 
-    public void setName(String name){
+    public void setName(String name) {
         this.name = name;
     }
 
@@ -42,7 +46,7 @@ public class Pizza {
         return description;
     }
 
-    public void setDescription(String description){
+    public void setDescription(String description) {
         this.description = description;
     }
 
@@ -62,4 +66,29 @@ public class Pizza {
         this.price = price;
     }
 
+    @OneToMany(mappedBy = "pizzaOffer", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<OffertaSpeciale> offerte = new ArrayList<>();
+
+    public List<OffertaSpeciale> getOfferte() {
+        return offerte;
+    }
+
+    public void setOfferte(List<OffertaSpeciale> offerte) {
+        this.offerte = offerte;
+    }
+
+    public Pizza(List<OffertaSpeciale> offerte) {
+        this.offerte = offerte;
+    }
+
+    public void addOfferta(OffertaSpeciale offerta) {
+        offerte.add(offerta);
+        offerta.setPizza(this);
+    }
+
+    public void removeOfferta(OffertaSpeciale offerta) {
+        offerte.remove(offerta);
+        offerta.setPizza(null);
+
 }
+

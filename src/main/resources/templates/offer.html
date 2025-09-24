@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="post" th:action="@{/offerte/save}" th:object="${offerta}">
+    <input type="hidden" th:field="*{pizza.id}">
+    <div class="mb-3">
+        <label>Titolo</label>
+        <input type="text" th:field="*{titolo}" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label>Data inizio</label>
+        <input type="date" th:field="*{dataInizio}" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label>Data fine</label>
+        <input type="date" th:field="*{dataFine}" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-success">Salva</button>
+</form>
+
+</body>
+</html>

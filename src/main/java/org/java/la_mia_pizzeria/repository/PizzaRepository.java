@@ -5,8 +5,6 @@ import java.util.List;
 import org.java.la_mia_pizzeria.model.Pizza;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-
-
 public interface PizzaRepository extends JpaRepository<Pizza, Integer> {
 
     List<Pizza> findByNameContainingIgnoreCase(String name);

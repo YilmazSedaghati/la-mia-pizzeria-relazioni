@@ -10,4 +10,13 @@ public class LaMiaPizzeriaApplication {
 		SpringApplication.run(LaMiaPizzeriaApplication.class, args);
 	}
 
+	// Questo metodo produce un bean gestito da Spring
+    /*@Bean
+    CommandLineRunner init(PizzaRepository pizzaRepository) {
+        return args -> {
+		pizzaRepository.save(new Pizza("Quattro Stagioni", "Pomodoro, mozzarella, funghi, prosciutto cotto, carciofini e olive", 
+                                           "https://example.com/pizzadiavola.jpg", new BigDecimal("6.50")));
+        };
+    }*/
+
 }
