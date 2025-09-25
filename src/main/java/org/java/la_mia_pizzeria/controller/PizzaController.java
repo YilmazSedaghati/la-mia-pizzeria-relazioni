@@ -42,4 +42,12 @@ public class PizzaController {
         return "detail";
     }
 
+    @GetMapping("/create")
+    public String createForm(Model model) {
+        model.addAttribute("pizza", new Pizza());
+        model.addAttribute("ingredienti", ingredienteRepo.findAll())
+        return "pizze/form";
+    }
+    
+
 }
