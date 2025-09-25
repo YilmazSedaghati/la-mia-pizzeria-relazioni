@@ -1,16 +1,14 @@
 package org.java.la_mia_pizzeria.controller;
 
+import org.java.la_mia_pizzeria.model.Ingrediente;
 import org.java.la_mia_pizzeria.repository.IngredienteRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-
-
 
 @Controller
 @RequestMapping("/ingredienti")
@@ -18,7 +16,7 @@ public class IngredienteController {
 
     private final IngredienteRepository ingredienteRepo;
 
-    public IngredienteController(IngredienteRepository ingredienteRepo){
+    public IngredienteController(IngredienteRepository ingredienteRepo) {
         this.ingredienteRepo = ingredienteRepo;
     }
 
@@ -39,6 +37,12 @@ public class IngredienteController {
         ingredienteRepo.deleteById(id);
         return "redirect:/ingredienti";
     }
-    
-}
 
+    // Gestione ed indirizzamento a ingrediente.html da index
+    @GetMapping
+    public String index(Model model) {
+        model.addAttribute("ingredienti", ingredienteRepo.findAll());
+        return "ingredienti";
+    }
+
+}

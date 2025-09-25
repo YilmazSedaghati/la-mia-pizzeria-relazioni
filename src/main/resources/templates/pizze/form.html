@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pizza.id == 0} ? 'Crea Pizza' : 'Modifica Pizza'"></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container mt-4">
+        <h1 th:text="${pizza.id == 0} ? 'Crea Nuova Pizza' : 'Modifica Pizza'"></h1>
+
+        <form th:action="@{/save}" th:object="${pizza}" method="post">
+            <div class="mb-3">
+                <label class="form-label">Nome</label>
+                <input type="text" th:field="*{name}" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Descrizione</label>
+                <textarea th:field="*{description}" class="form-control" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Foto (URL)</label>
+                <input type="text" th:field="*{photo}" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Prezzo</label>
+                <input type="number" step="0.01" th:field="*{price}" class="form-control" required>
+            </div>
+
+            <!-- ingredienti multipli -->
+            <div class="mb-3">
+                <label class="form-label">Ingredienti</label>
+                <select th:field="*{ingredienti}" multiple="multiple" class="form-select">
+                    <option th:each="ingrediente : ${ingredienti}" th:value="${ingrediente.id}"
+                        th:text="${ingrediente.name}"></option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success">Salva</button>
+            <a href="/" class="btn btn-secondary">Annulla</a>
+        </form>
+    </div>
+</body>
+
+</html>
